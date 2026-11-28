@@ -223,6 +223,7 @@ uci.foreach(uciconf, uciinst, (cfg) => {
 		exit_nodes: cfg.exit_nodes || [],
 
 		/* Listener settings */
+		socks5_proxy: cfg.socks5_proxy ? 'socks5://' + cfg.socks5_proxy : null,
 		...(strToBool(cfg.no_listener) ? {
 			listeners: [],
 		} : {
