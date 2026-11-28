@@ -195,15 +195,8 @@ uci.foreach(uciconf, uciinst, (cfg) => {
 		ipv6_public_addr_auto: strToBool(cfg.ipv6_public_addr_auto) || false,
 		ipv6_public_addr_prefix: cfg.ipv6_public_addr_prefix, // || auto_ipv6_gua_prefix,
 
-		/* Secure mode settings */
-		...((cfg.credential || strToBool(cfg.secure_mode)) ? {
-			credential_file: cfg.credential ? null : `${EZ_DIR}/${uciinst}/${cfg['.name']}/credentials.json`,
-			secure_mode: {
-				enabled: true,
-				local_private_key: cfg.credential || cfg.local_private_key,
-				local_public_key: cfg.credential ? null : cfg.local_public_key,
-			}
-		} : {}),
+		/* Peers settings */
+		peer: filter(get_peers(cfg.peers) || [], v => !isEmpty(v)),
 
 		/* STUN settings */
 		/*
@@ -214,15 +207,22 @@ uci.foreach(uciconf, uciinst, (cfg) => {
 		} : {}),
 		*/
 
-		/* Peers settings */
-		peer: filter(get_peers(cfg.peers) || [], v => !isEmpty(v)),
+		/* Advanced settings */
+		...((cfg.credential || strToBool(cfg.secure_mode)) ? {
+			credential_file: cfg.credential ? null : `${EZ_DIR}/${uciinst}/${cfg['.name']}/credentials.json`,
+			secure_mode: {
+				enabled: true,
+				local_private_key: cfg.credential || cfg.local_private_key,
+				local_public_key: cfg.credential ? null : cfg.local_public_key,
+			}
+		} : {}),
 
-		/* Routes settings */
+		/* Route settings */
 		proxy_network: filter(get_proxy_networks(cfg.proxy_networks) || [], v => !isEmpty(v)),
 		routes: cfg.routes || [],
 		exit_nodes: cfg.exit_nodes || [],
 
-		/* Listener settings */
+		/* Server settings */
 		socks5_proxy: cfg.socks5_proxy ? 'socks5://' + cfg.socks5_proxy : null,
 		...(strToBool(cfg.no_listener) ? {
 			listeners: [],
