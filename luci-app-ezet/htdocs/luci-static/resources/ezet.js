@@ -218,7 +218,7 @@ const CBICopyValue = form.Value.extend({
 
 	renderCopyButton(getValue) {
 		return E('button', {
-			class: 'cbi-button cbi-button-add',
+			class: 'cbi-button cbi-button-positive',
 			click: ui.createHandlerFn(this, async () => {
 				try {
 					await navigator.clipboard.writeText(String(getValue() ?? ''));
@@ -509,12 +509,12 @@ function renderStatus(elemId, isRunning, instance, noGlobal) {
 
 	return E([
 		E('button', {
-			class: 'cbi-button cbi-button-apply' + (noGlobal ? ' hidden' : ''),
+			class: 'cbi-button cbi-button-reload' + (noGlobal ? ' hidden' : ''),
 			click: ui.createHandlerFn(this, handleReload, instance)
 		}, [ _('Reload') ]),
 		updateStatus(E('span', { id: elemId, style: 'border: unset; font-style: italic; font-weight: bold' }), isRunning ? true : false),
 		E('a', {
-			class: 'cbi-button cbi-button-apply %s'.format(visible ? '' : 'hidden'),
+			class: 'cbi-button cbi-button-action %s'.format(visible ? '' : 'hidden'),
 			href: visible ? isRunning.url : '',
 			target: '_blank',
 			rel: 'noreferrer noopener'
