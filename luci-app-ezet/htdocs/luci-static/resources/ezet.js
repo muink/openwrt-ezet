@@ -214,7 +214,7 @@ const CBICopyValue = form.Value.extend({
 	__name__: 'CBI.CopyValue',
 
 	readonly: true,
-	editable : false,
+	editable: false,
 
 	renderCopyButton(getValue) {
 		return E('button', {

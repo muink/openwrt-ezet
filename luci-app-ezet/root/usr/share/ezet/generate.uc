@@ -38,8 +38,8 @@ const config_server = uci.get(uciconf, uciglobal, 'config_server'),
       file_log_level = uci.get(uciconf, uciglobal, 'file_log_level') || 'off',
       file_log_size = strToInt(uci.get(uciconf, uciglobal, 'file_log_size')) ?? 5,
       file_log_count = strToInt(uci.get(uciconf, uciglobal, 'file_log_count')) ?? 1,
-	  rpc_portal = uci.get(uciconf, uciglobal, 'rpc_portal') || '127.0.0.1:15888',
-	  rpc_portal_whitelist = uci.get(uciconf, uciglobal, 'rpc_portal_whitelist') || [],
+      rpc_portal = uci.get(uciconf, uciglobal, 'rpc_portal') || '127.0.0.1:15888',
+      rpc_portal_whitelist = uci.get(uciconf, uciglobal, 'rpc_portal_whitelist') || [],
       auto_ipv6_gua_prefix = ubus.call('luci.ezet', 'detect_ipv6_gua_prefix').result?.pd,
       override_stun = strToBool(uci.get(uciconf, uciglobal, 'override_stun'));
 
@@ -239,7 +239,7 @@ uci.foreach(uciconf, uciinst, (cfg) => {
 		},
 	});
 
-	push(configs, arrToObj([[cfg['.name'], config]]));
+	push(configs, {[cfg['.name']]: config});
 });
 
 printf('%.J\n', {options: options, configs: configs});

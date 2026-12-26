@@ -18,6 +18,7 @@ PKG_NAME:=luci-app-ezet
 
 define Package/luci-app-ezet/conffiles
 /etc/config/ezet
+/etc/ezet/
 /etc/ezet/config/
 /etc/ezet/instance/
 endef
